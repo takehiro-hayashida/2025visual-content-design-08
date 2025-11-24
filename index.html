@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>BMI計算ツール</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+    }
+    label {
+      display: inline-block;
+      width: 90px;
+      margin-top: 8px;
+    }
+    #result {
+      margin-top: 16px;
+      font-weight: bold;
+    }
+  </style>
+
+  <script>
+    // 「計算」ボタンが押されたときに呼ばれる関数
+    function calcBMI() {
+      // 入力値の取得
+      const name   = document.getElementById("name").value;   // 文字列
+      const height = Number(document.getElementById("height").value); // 数値
+      const weight = Number(document.getElementById("weight").value); // 数値
+
+      const result = document.getElementById("result");
+
+      // 入力チェック
+      if (isNaN(height) || isNaN(weight) || height <= 0 || weight <= 0) {
+        result.textContent = "身長と体重を正しく入力してください。";
+        return;
+      }
+
+      // BMIの計算
+      const h_m = height / 100;                     // cm → m
+      const bmi = weight / (h_m * h_m);             // BMI計算
+
+      // 判定
+      let judge = "";
+      if (bmi < 18.5) {
+        judge = "低体重";
+      } else if (bmi < 25) {
+        judge = "普通体重";
+      } else if (bmi < 30) {
+        judge = "肥満（1度）";
+      } else {
+        judge = "肥満（2度以上）";
+      }
+
+      // 結果の表示（ページ上に表示）
+      const displayName = name ? name + "さんの" : "";
+      result.textContent =
+        displayName + "BMIは " + bmi.toFixed(1) + "（" + judge + "）です。";
+    }
+  </script>
+</head>
+
+<body>
+  <h1>BMI計算ツール</h1>
+  <p>名前・身長・体重を入力して「計算」ボタンを押すと、BMIと判定を表示します。</p>
+
+  <div>
+    <label for="name">名前：</label>
+    <input type="text" id="name" placeholder="例）たけ"><br>
+
+    <label for="height">身長(cm)：</label>
+    <input type="text" id="height" placeholder="例）183"><br>
+
+    <label for="weight">体重(kg)：</label>
+    <input type="text" id="weight" placeholder="例）86.5"><br>
+
+    <input type="button" value="計算" onclick="calcBMI()">
+  </div>
+
+  <p id="result"></p>
+</body>
+</html>
